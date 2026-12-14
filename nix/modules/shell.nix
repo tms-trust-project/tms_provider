@@ -1,10 +1,10 @@
 { ... }:
 {
   perSystem =
-    { inputs', pkgs, config, ... }:
+    { pkgs, config, ... }:
     {
       devShells.default = (config.rust.craneLib.devShell.override {
-        mkShell = inputs'.shell-utils.lib.shell;
+        mkShell = config.shell-utils.shell;
       }) {
         name = "TMS-Provider-Dev";
         extraInitRc = ''
@@ -17,7 +17,11 @@
           tms-provider
           wrapped-tms-provider
         ];
-        packages = [ pkgs.httpie pkgs.jq ];
+        packages = [
+          pkgs.httpie
+          pkgs.jq
+          config.packages.nixidy
+        ];
       };
     };
 }

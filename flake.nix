@@ -12,6 +12,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     flake-parts-website.url = "github:hercules-ci/flake.parts-website";
+    nixidy.url = "github:arnarg/nixidy/latest";
+    nix-oci.url = "github:Dauliac/nix-oci";
   };
 
   outputs = inputs@{ simple-flake, ... }:
@@ -20,16 +22,14 @@
         imports = [
           ./nix/modules
           ./nix/modules/documentation.nix
-          inputs.shell-utils.flakeModule
+          ./nix/modules/k8s.nix
+          inputs.shell-utils.flakeModule.default
+          inputs.nix-oci.modules.flake.nix-oci 
+          ./nix/config.nix
         ];
         config = {
           debug = true;
           systems = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" "x86_64-darwin" ];
-          perSystem = {
-            imports = [
-              ./nix/config.nix
-            ];
-          };
         };
       };
 }

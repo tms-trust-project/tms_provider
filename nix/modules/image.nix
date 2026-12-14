@@ -1,5 +1,22 @@
-{ ... }:
+{ lib, ... }:
 {
+  options = {
+    oci-registry = {
+      registry = lib.mkOption {
+        type = lib.types.str;
+        default = "docker.io";
+        description = "Which registry to use for pushing images";
+      };
+      user = lib.mkOption {
+        type = lib.types.str;
+        default = "noname";
+        description = "User with permissions to push to the registry";
+      };
+    };
+  };
+
+  config.oci.enabled = true;
+
   config.perSystem = { config, pkgs, ... }:
     let
       image = pkgs.dockerTools.buildLayeredImage {
@@ -10,8 +27,16 @@
       };
     in
     {
-      config.packages = {
+      packages = {
         inherit image;
+      };
+      oci.containers.tms-provider = {
+        name = "${config.oci-registry.user}/tms-provider";
+        package = config.packages.default;
+        entrypoint = [ "${config.packages.default}/bin/tms-provider" ];
+        tag = config.tms-provider.git_commit;
+        push = true;
+        inherit (config.oci-registry) registry;
       };
     };
 }

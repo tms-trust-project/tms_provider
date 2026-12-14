@@ -66,6 +66,9 @@
         docs-serve = config.documentation.serve;
       };
       render.inputs.tms-provider = {
+        extraInputs = {
+          inherit (inputs) nix-oci;
+        };
         flake = inputs.self;
         baseUrl = "${config.tms-provider.git_url}/blob/main";
         intro = ''
