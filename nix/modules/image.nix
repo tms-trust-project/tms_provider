@@ -25,7 +25,11 @@ in
       image = pkgs.dockerTools.buildLayeredImage {
         name = "${topConfig.oci-registry.user}/tms-provider";
         tag = config.tms-provider.git_commit;
-        contents = [ config.packages.default ];
+        contents = [
+          config.packages.default
+          pkgs.bash
+          pkgs.httpie
+        ];
         config.Cmd = [ "${config.packages.default}/bin/tms-provider" ];
       };
     in
