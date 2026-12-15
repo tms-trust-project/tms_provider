@@ -174,7 +174,8 @@
               --set TMS_PROVIDER_COMMIT "${config.tms-provider.git_commit}" \
               --set TMS_PROVIDER_RUST_VERSION "${config.tms-provider.rust_version}" \
               --set RUST_LOG "${config.tms-provider.RUST_LOG}" \
-              --set TMS_PROVIDER_CONF_FILE "$out/etc/config.json"
+              --set TMS_PROVIDER_CONF_FILE "$out/etc/config.json" \
+              --set TMS_PROVIDER_PORT "${config.tms-provider.port}"
           '';
         };
     in
