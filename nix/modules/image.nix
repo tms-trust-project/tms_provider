@@ -1,4 +1,7 @@
-{ lib, ... }:
+{ lib, config, ... }:
+let
+  topConfig = config;
+in
 {
   options = {
     oci-registry = {
@@ -20,7 +23,7 @@
   config.perSystem = { config, pkgs, ... }:
     let
       image = pkgs.dockerTools.buildLayeredImage {
-        name = "${config.oci-registry.user}/tms-provider";
+        name = "${topConfig.oci-registry.user}/tms-provider";
         tag = config.tms-provider.git_commit;
         contents = [ config.packages.default ];
         config.Cmd = [ "${config.packages.default}/bin/tms-provider" ];
@@ -31,12 +34,12 @@
         inherit image;
       };
       oci.containers.tms-provider = {
-        name = "${config.oci-registry.user}/tms-provider";
+        name = "${topConfig.oci-registry.user}/tms-provider";
         package = config.packages.default;
         entrypoint = [ "${config.packages.default}/bin/tms-provider" ];
         tag = config.tms-provider.git_commit;
         push = true;
-        inherit (config.oci-registry) registry;
+        inherit (topConfig.oci-registry) registry;
       };
     };
 }
