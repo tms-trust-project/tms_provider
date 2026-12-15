@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tms-provider
+spec:
+  selector:
+    matchLabels:
+      app: tms-provider
+  template:
+    metadata:
+      labels:
+        app: tms-provider
+    spec:
+      containers:
+      - name: tms-provider
+        image: waltermoreira/tms-provider:03b3c45-dirty
+        imagePullPolicy: Always
+        ports:
+        - name: tms-provider
+          containerPort: 9001
