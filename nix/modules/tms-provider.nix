@@ -162,7 +162,7 @@
         in
         pkgs.stdenv.mkDerivation {
           name = "tms-provider";
-          nativeBuildInputs = [ pkgs.makeWrapper ];
+          nativeBuildInputs = [ pkgs.makeWrapper pkgs.cacert ];
           buildInputs = [ pkgs.rsync config.shell-utils.tomlMap ];
           dontUnpack = true;
           installPhase = ''

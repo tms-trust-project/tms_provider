@@ -30,6 +30,7 @@ in
           pkgs.bash
           pkgs.httpie
           pkgs.coreutils-full
+          pkgs.openconnect
         ];
         config.Cmd = [ "${config.packages.default}/bin/tms-provider" ];
       };
