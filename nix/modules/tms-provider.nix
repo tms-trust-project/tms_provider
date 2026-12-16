@@ -175,7 +175,8 @@
               --set TMS_PROVIDER_RUST_VERSION "${config.tms-provider.rust_version}" \
               --set RUST_LOG "${config.tms-provider.RUST_LOG}" \
               --set TMS_PROVIDER_CONF_FILE "$out/etc/config.json" \
-              --set TMS_PROVIDER_PORT "${toString config.tms-provider.port}"
+              --set TMS_PROVIDER_PORT "${toString config.tms-provider.port}" \
+              --set NIX_SSL_CERT_FILE "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt"
           '';
         };
     in
